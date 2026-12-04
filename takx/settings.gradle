@@ -1,0 +1,9 @@
+rootProject.name = 'CesiumIon-TAKX'
+
+dependencyResolutionManagement {
+    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories { mavenCentral() }
+}
+
+include ':ion-client-java'
+project(':ion-client-java').projectDir = file('../core/ion-client-java')

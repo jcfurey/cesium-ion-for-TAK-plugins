@@ -34,6 +34,10 @@ buildscript {
     ext.takrepoPassword = readProperty("takrepo.password", "invalid")
 
     File atakSdkDir = gradle.ext.atakSdkDir
+    if (atakSdkDir != null) {
+        // Local development builds use the API version of the configured SDK.
+        ext.ATAK_VERSION = gradle.ext.atakVersion
+    }
     ext.atakMainJar = atakSdkDir == null ? null : new File(atakSdkDir, "main.jar")
     ext.atakPluginKeystore = atakSdkDir == null ? null : new File(atakSdkDir, "android_keystore")
 

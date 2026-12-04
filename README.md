@@ -14,7 +14,7 @@ Self-Hosted server.
 |---|---|---|---|---|
 | **ATAK** | Android | v1.0.2 released (ATAK-CIV 5.7, signed by TAK.gov) | [Releases](../../releases) (`atak-v…`) | [`atak/`](atak/README.md) |
 | **VR-TAK** | Windows, desktop and VR headset | Early version; not released yet | Coming | [`vrtak/`](vrtak/README.md) |
-| **TAKX** | Windows (successor to WinTAK) | Planned | Coming | [`takx/`](takx/README.md) |
+| **TAKX** | Desktop | 5.8.1 development build for 3D Tiles | Build from source | [`takx/`](takx/README.md) |
 
 Each guide has step-by-step install instructions with screenshots, and a
 section for developers.
@@ -39,7 +39,7 @@ account, including "Log in as a team") and **Cesium ion Self-Hosted**
 |---|---|
 | [`atak/`](atak/README.md) | ATAK plugin (ATAK-CIV 5.7, Android) |
 | [`vrtak/`](vrtak/README.md) | VR-TAK plugin (Unreal Engine 5.3, Cesium for Unreal) |
-| [`takx/`](takx/README.md) | TAKX plugin (planned) and WinTAK background |
+| [`takx/`](takx/README.md) | TAKX desktop plugin and WinTAK background |
 | [`core/`](core/README.md) | Shared Cesium ion client in Java, used by the ATAK plugin, and the `ion-probe` command-line tool |
 | [`spec/ion-contract/`](spec/ion-contract/README.md) | Language-neutral contract: Cesium ion's REST surface, behaviors, and JSON test cases every client must pass |
 | [`docs/`](docs) | Architecture and plan, and notes on Cesium ion Self-Hosted |

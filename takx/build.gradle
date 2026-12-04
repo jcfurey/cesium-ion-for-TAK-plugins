@@ -1,0 +1,50 @@
+plugins { id 'java' }
+
+group = 'com.cesium.tak'
+version = '0.1.0-SNAPSHOT'
+
+def installDir = file(providers.gradleProperty('takxInstallDir')
+        .orElse(providers.environmentVariable('TAKX_INSTALL_DIR'))
+        .getOrElse('../../TAKX/deployment/bin'))
+def platformJars = fileTree(new File(installDir, 'load')) { include 'platform-*.jar' }
+if (platformJars.files.size() != 1) {
+    throw new GradleException("Expected one platform JAR in ${installDir}/load. Set TAKX_INSTALL_DIR to an assembled TAKX runtime.")
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+    options.encoding = 'UTF-8'
+}
+
+dependencies {
+    compileOnly fileTree(installDir) { include 'load/*.jar', 'lib/*.jar', 'modules/**/*.jar' }
+    implementation project(':ion-client-java')
+}
+
+tasks.named('processResources') {
+    from('../atak/app/src/main/res/drawable-nodpi/cesium_ion_logo.png')
+}
+
+tasks.named('jar') {
+    into('lib') { from configurations.runtimeClasspath }
+    manifest { attributes('Implementation-Version': project.version, 'TAKX-Platform': platformJars.singleFile.name) }
+}
+
+tasks.register('install') {
+    dependsOn tasks.named('build')
+    doLast {
+        def source = tasks.jar.archiveFile.get().asFile.toPath()
+        def plugins = new File(installDir, 'plugins').toPath()
+        java.nio.file.Files.createDirectories(plugins)
+        def target = plugins.resolve(source.fileName)
+        if (java.nio.file.Files.exists(target) && java.nio.file.Files.mismatch(source, target) == -1) return
+        def temporary = java.nio.file.Files.createTempFile(plugins, '.cesium-ion-install-', '.tmp')
+        try {
+            java.nio.file.Files.copy(source, temporary, java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+            java.nio.file.Files.move(temporary, target, java.nio.file.StandardCopyOption.ATOMIC_MOVE,
+                    java.nio.file.StandardCopyOption.REPLACE_EXISTING)
+        } finally {
+            java.nio.file.Files.deleteIfExists(temporary)
+        }
+    }
+}
